@@ -30,13 +30,15 @@ src/content/             Conteúdo tipado (especialidades, jornadas, mercados, p
 src/lib/                 cms.ts (adaptador de conteúdo + regra de publicação), forms.ts, auth.ts,
                          i18n.tsx, selection.tsx, search-index.ts, routes.ts, types.ts
 src/styles/              tokens.css + globals.css (design system)
+src/components/white-gallery/  Visita 3D da White Gallery (three.js, carregado só no Portfolio)
+public/images/white-gallery/   Imagens de cada capítulo (poster e versão sem WebGL)
 scripts/check-links.mjs  Verificação de links do build
 docs/                    AUDITORIA · INTEGRACOES · SITEMAP · DESIGN-SYSTEM
 ```
 
 ## Páginas prontas
 
-Homepage (12 seções na ordem do briefing) · Grand Tour + 3 entradas + modelo de experiência · Maisons + modelo de maison · Edits + 3 categorias · Portfolio (busca, filtros, 4 fichas, lista de interesse e solicitação) · Discovery · Our Expertise + 8 especialidades + serviços transversais · Special Projects (filtros) + 6 projetos · FÊNIX BIO · Journal + artigo · Who We Work With + 6 jornadas · Selected Markets · About / People · Help · Contato (Start a Project) · Busca · Partner Access (login, cadastro, verificação, recuperação, análise, 5 telas do parceiro, 8 telas de administração) · Privacidade, Termos, Cookies · Mapa do site · 404. Sitemap completo em `docs/SITEMAP.md`.
+Homepage (12 seções na ordem do briefing) · Grand Tour + 3 entradas + modelo de experiência · Maisons + modelo de maison · Edits + 3 categorias · Portfolio (visita 3D da White Gallery conduzida pela rolagem, busca, filtros, 4 fichas, lista de interesse e solicitação) · Discovery · Our Expertise + 8 especialidades + serviços transversais · Special Projects (filtros) + 6 projetos · FÊNIX BIO · Journal + artigo · Who We Work With + 6 jornadas · Selected Markets · About / People · Help · Contato (Start a Project) · Busca · Partner Access (login, cadastro, verificação, recuperação, análise, 5 telas do parceiro, 8 telas de administração) · Privacidade, Termos, Cookies · Mapa do site · 404. Sitemap completo em `docs/SITEMAP.md`.
 
 ## Testes executados
 
@@ -66,6 +68,7 @@ Nada foi inventado: nenhuma maison, cliente, contrato, SKU, preço, resultado, e
 | Textos legais (Privacidade, Termos, Cookies) | Estrutura LGPD pronta; texto final do jurídico pendente. |
 | Versões EN/ES do conteúdo editorial | Interface traduzida; conteúdo em tradução. |
 | “The 3 Islands®” | Confirmar registro da marca antes de manter o ®. |
+| White Gallery (visita 3D no Portfolio) | Estudo conceitual: renders e dimensões marcados como “em estudo”. Confirmar nomes dos ambientes e a publicação do espaço antes de promover ao domínio. |
 | Granado (site anterior) | Removido; reintroduzir só com autorização formal. |
 
 ## Integrações pendentes

@@ -744,3 +744,54 @@ a.entry:hover .entry__title { color: var(--gold-soft); }
 .auth-wrap__brand .logo-mark { width: 100%; height: auto; }
 .manifesto__logo { width: clamp(150px, 16vw, 220px); height: auto; margin: 0 auto 36px; }
 .about__logo { width: clamp(150px, 16vw, 220px); height: auto; margin: 0 auto 12px; }
+
+/* ==========================================================================
+   White Gallery — scroll tour on /portfolio/ (WhiteGalleryTour.tsx)
+   A tall section with a sticky stage: the 3D scene fills the stage and the
+   scroll position drives the camera. Captions sit on dark panels because the
+   interior renders are white.
+   ========================================================================== */
+.wg { --wg-top: var(--navbar-h); position: relative; height: 820vh; background: var(--canvas); border-top: var(--rule-soft); }
+.wg__stage { position: sticky; top: var(--wg-top); height: calc(100vh - var(--wg-top)); height: calc(100svh - var(--wg-top)); overflow: hidden; background: var(--canvas); }
+.wg__canvas, .wg__still, .wg__fade { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.wg__still { object-fit: cover; }
+.wg__canvas { opacity: 0; transition: opacity var(--dur-slow) var(--ease); }
+.wg[data-status='ready'] .wg__canvas { opacity: 1; }
+.wg[data-status='fallback'] .wg__canvas { display: none; }
+.wg__fade { pointer-events: none; opacity: 0; }
+.wg__bar { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--gold); transform-origin: left; transform: scaleX(var(--wg-p, 0)); }
+.wg__panel, .wg__cap, .wg__rail, .wg__note, .wg__skip, .wg__loading { background: rgba(23, 22, 18, 0.84); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: var(--rule-soft); }
+.wg__note, .wg__loading { position: absolute; left: var(--gutter); top: 18px; margin: 0; padding: 7px 12px; font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ivory-2); }
+.wg__loading { top: 58px; color: var(--gold); }
+.wg__caps { position: absolute; left: var(--gutter); bottom: clamp(22px, 5vh, 56px); width: min(460px, calc(100% - 2 * var(--gutter))); }
+.wg__cap { position: absolute; left: 0; bottom: 0; width: 100%; padding: clamp(18px, 2.2vw, 30px); border-top: 1px solid var(--color-rule); will-change: opacity, transform; }
+.wg__cap .eyebrow { color: var(--gold); }
+.wg__cap .h2 { margin: var(--space-3) 0 0; font-size: clamp(26px, 2.6vw, 40px); }
+.wg__body { margin-top: var(--space-3); color: var(--ivory-2); font-size: var(--text-body); line-height: 1.65; }
+.wg__rooms { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: var(--space-6); font-size: 13px; line-height: 1.5; }
+.wg__rooms li { break-inside: avoid; padding: 3px 0; border-bottom: var(--rule-soft); }
+.wg__rooms span { color: var(--gold); margin-right: 6px; font-variant-numeric: tabular-nums; }
+.wg__cta { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-8); margin-top: var(--space-5); }
+.wg__rail { position: absolute; right: var(--gutter); top: 50%; transform: translateY(-50%); padding: 10px 14px; }
+.wg__rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.wg__rail button { display: flex; align-items: center; justify-content: flex-end; gap: 12px; width: 100%; min-height: 32px; font-family: var(--font-ui); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ivory-3); transition: color var(--dur) var(--ease); }
+.wg__rail button::after { content: ''; width: 16px; height: 1px; background: currentColor; transition: width var(--dur) var(--ease); }
+.wg__rail button:hover { color: var(--ivory); }
+.wg__rail button[aria-current='step'] { color: var(--gold); }
+.wg__rail button[aria-current='step']::after { width: 34px; }
+.wg__skip { position: absolute; right: var(--gutter); bottom: clamp(22px, 5vh, 56px); padding: 10px 14px; font-size: var(--text-label); font-weight: 600; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ivory); transition: color var(--dur) var(--ease); }
+.wg__skip:hover, .wg__skip:focus-visible { color: var(--gold); }
+@media (max-width: 900px) {
+  .wg { --wg-top: var(--masthead-h); height: 760vh; }
+  .wg__rail { display: none; }
+  .wg__caps { left: 12px; right: 12px; width: auto; bottom: 12px; }
+  .wg__cap { padding: 16px 18px; }
+  .wg__cap .h2 { font-size: 26px; }
+  .wg__body { font-size: 14px; line-height: 1.55; }
+  .wg__rooms { font-size: 12px; column-gap: var(--space-4); }
+  .wg__note { left: 12px; top: 12px; font-size: 10px; }
+  .wg__loading { left: 12px; top: 48px; }
+  .wg__skip { top: 12px; right: 12px; bottom: auto; padding: 7px 10px; font-size: 10px; }
+  .wg__more { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .wg__cap { transform: none !important; } }

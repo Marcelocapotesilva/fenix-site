@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CatalogBrowser } from '@/components/CatalogBrowser';
+import { WhiteGalleryTour } from '@/components/WhiteGalleryTour';
 import { Notice, PageHero } from '@/components/ui';
 import { getPublicCatalog } from '@/lib/cms';
 
@@ -17,9 +18,15 @@ export default function PortfolioPage() {
         eyebrow="Portfolio · Catálogo B2B"
         title="Portfolio & Opportunities."
         intro="Portfólio nacional e internacional de óleos e ingredientes: óleos vegetais, manteigas, grãos esfoliantes, fragrance oils e essential oils. Selecione itens, monte sua lista de interesse e solicite cotação ou amostras."
-        aside={<Link href="/portfolio/selection/" className="link-arrow">Minha lista de interesse →</Link>}
+        aside={
+          <>
+            <a href="#white-gallery" className="link-arrow">Visita 3D à White Gallery ↓</a>
+            <Link href="/portfolio/selection/" className="link-arrow">Minha lista de interesse →</Link>
+          </>
+        }
       />
-      <section className="section">
+      <WhiteGalleryTour />
+      <section className="section" id="catalogo" aria-label="Catálogo">
         <div className="container">
           <CatalogBrowser items={items} />
           <div className="grid mt-16">
